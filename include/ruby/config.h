@@ -490,7 +490,11 @@
 #define USE_COPY_FILE_RANGE 1
 #define HAVE__SC_CLK_TCK 1
 #define STACK_GROW_DIRECTION -1
+#if defined(__aarch64__)
+#define COROUTINE_H "coroutine/arm64/Context.h"
+#else
 #define COROUTINE_H "coroutine/amd64/Context.h"
+#endif
 #define HAVE_SCHED_YIELD 1
 #define HAVE_PTHREAD_ATTR_SETINHERITSCHED 1
 #define HAVE_PTHREAD_ATTR_GETSTACK 1

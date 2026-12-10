@@ -213,6 +213,7 @@ LIBRUBY_SRCS-y += $(LIBRUBY_SRC)/vm_sync.c
 LIBRUBY_SRCS-y += $(LIBRUBY_SRC)/vm_trace.c
 LIBRUBY_SRCS-y += $(LIBRUBY_SRC)/weakmap.c
 LIBRUBY_SRCS-$(CONFIG_ARCH_X86_64) += $(LIBRUBY_SRC)/coroutine/amd64/Context.S
+LIBRUBY_SRCS-$(CONFIG_ARCH_ARM_64) += $(LIBRUBY_SRC)/coroutine/arm64/Context.S
 # Ruby's own Makefile passes this when assembling coroutine sources; the symbol
 # prefix is empty on ELF.
 LIBRUBY_CONTEXT_FLAGS-y += "-DPREFIXED_SYMBOL(name)=name"
