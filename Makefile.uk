@@ -293,9 +293,9 @@ LIBRUBY_EXT_PARSER_JSON_FLAGS-y += -I$(LIBRUBY_BASE)/generated/ext/json/parser
 endif
 ifeq ($(CONFIG_LIBRUBY_EXT_RBCONFIG_SIZEOF),y)
 LIBRUBY_EXT_SRCS-y += $(LIBRUBY_SRC)/ext/rbconfig/sizeof/sizes.c
-LIBRUBY_EXT_SIZES_FLAGS-y += -I$(LIBRUBY_SRC)/ext/rbconfig/sizeof
+LIBRUBY_EXT_SIZES_FLAGS-y += -I$(LIBRUBY_BASE)/generated/ext/rbconfig/sizeof
 LIBRUBY_EXT_SRCS-y += $(LIBRUBY_SRC)/ext/rbconfig/sizeof/limits.c
-LIBRUBY_EXT_LIMITS_FLAGS-y += -I$(LIBRUBY_SRC)/ext/rbconfig/sizeof
+LIBRUBY_EXT_LIMITS_FLAGS-y += -I$(LIBRUBY_BASE)/generated/ext/rbconfig/sizeof
 endif
 ifeq ($(CONFIG_LIBRUBY_EXT_DIGEST),y)
 LIBRUBY_EXT_SRCS-y += $(LIBRUBY_SRC)/ext/digest/digest.c
