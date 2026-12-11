@@ -540,6 +540,12 @@
 #define USE_YJIT 0
 #define USE_ZJIT 0
 /* UNIKRAFT */
+#if defined(__aarch64__)
+#define RUBY_PLATFORM "aarch64-unikraft"
+#elif defined(__x86_64__)
 #define RUBY_PLATFORM "x86_64-unikraft"
+#else
+#error "Unsupported architecture"
+#endif
 #define RB_DEFAULT_PARSER RB_DEFAULT_PARSER_PRISM
 #endif /* INCLUDE_RUBY_CONFIG_H */
