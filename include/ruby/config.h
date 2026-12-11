@@ -490,7 +490,11 @@
 #define USE_COPY_FILE_RANGE 1
 #define HAVE__SC_CLK_TCK 1
 #define STACK_GROW_DIRECTION -1
+#if defined(__aarch64__)
+#define COROUTINE_H "coroutine/arm64/Context.h"
+#else
 #define COROUTINE_H "coroutine/amd64/Context.h"
+#endif
 #define HAVE_SCHED_YIELD 1
 #define HAVE_PTHREAD_ATTR_SETINHERITSCHED 1
 #define HAVE_PTHREAD_ATTR_GETSTACK 1
@@ -536,6 +540,12 @@
 #define USE_YJIT 0
 #define USE_ZJIT 0
 /* UNIKRAFT */
+#if defined(__aarch64__)
+#define RUBY_PLATFORM "aarch64-unikraft"
+#elif defined(__x86_64__)
 #define RUBY_PLATFORM "x86_64-unikraft"
+#else
+#error "Unsupported architecture"
+#endif
 #define RB_DEFAULT_PARSER RB_DEFAULT_PARSER_PRISM
 #endif /* INCLUDE_RUBY_CONFIG_H */
